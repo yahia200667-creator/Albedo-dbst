@@ -1,0 +1,8 @@
+{
+  "name": "ALBEDO DBST Universal Video Hub",
+  "short_name": "ALBEDO DBST",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#16070b",
+  "theme_color": "#16070b"
+}

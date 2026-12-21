@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#16070b">
+<title>ALBEDO DBST Downloader</title>
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+:root{color-scheme:dark;--red:#ff334f;--muted:#c7aeb4}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(#09030999,#090309bb),url("albedo-background.jpeg") center/cover fixed no-repeat;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#fff;min-height:100vh;display:grid;place-items:center;padding:20px}
+main{width:min(100%,520px);border:1px solid #a52b43;border-radius:24px;background:#140a0edb;backdrop-filter:blur(5px);box-shadow:0 20px 70px #0009;overflow:hidden}
+.hero{padding:24px 22px 18px;text-align:center;background:linear-gradient(135deg,#2a0b14dd,#10080bdd)}
+.logo{width:100%;max-height:220px;object-fit:cover;object-position:center 44%;border-radius:14px;border:1px solid #7d2638}
+h1{font-size:clamp(25px,7vw,36px);letter-spacing:2px;margin:14px 0 3px;color:#ff5268}
+.sub{color:#e7b9c1;font-size:12px;letter-spacing:2px}
+.content{padding:22px;display:grid;gap:15px}
+label{font-weight:700}
+input{width:100%;padding:15px;border:1px solid #743044;border-radius:12px;background:#09070a;color:#fff;font-size:15px;direction:ltr;text-align:left}
+button{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(90deg,#a91635,#f13b55);color:white;font-weight:800;font-size:16px;cursor:pointer}
+button.secondary{background:#2a1820;border:1px solid #6d3545}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{background:#241119;border:1px solid #552333;border-radius:12px;padding:13px;text-align:center}
+.tile b{display:block;font-size:21px;color:#ff6579}.tile span{font-size:12px;color:#d9b9c0}
+.note{font-size:13px;line-height:1.7;color:var(--muted);background:#211219;border-right:3px solid var(--red);padding:12px;border-radius:8px}
+#status{min-height:22px;color:#ffc4cc;font-size:13px}
+footer{text-align:center;color:#987d84;font-size:11px;padding:0 20px 20px}
+</style>
+</head>
+<body>
+<main>
+  <header class="hero">
+    
+    <h1>ALBEDO DBST</h1>
+    <div class="sub">UNIVERSAL VIDEO HUB</div>
+  </header>
+  <section class="content">
+    <label for="url">ألصق رابط فيديو TikTok العام</label>
+    <input id="url" type="url" placeholder="https://www.tiktok.com/@user/video/..." autocomplete="off">
+    <button id="open">فتح الفيديو على TikTok</button>
+    <button class="secondary" id="copy">نسخ الرابط</button>
+    <div id="status" role="status"></div>
+    <div class="grid">
+      <div class="tile"><b>4K</b><span>عند توفرها في المصدر</span></div>
+      <div class="tile"><b>60 FPS</b><span>عند توفرها في المصدر</span></div>
+    </div>
+    <div class="note">
+      هذه نسخة واجهة ويب متوافقة مع iPhone وAndroid والكمبيوتر. لا تقوم حالياً بتنزيل الفيديو؛ يلزم ربطها بخادم تنزيل متوافق مع TikTok. لا يمكن ضمان 4K أو 60 FPS إذا لم تكن الجودة موجودة في الملف الأصلي.
+    </div>
+  </section>
+  <footer>ALBEDO DBST • QUALITY IS MY SIGNATURE</footer>
+</main>
+<script>
+const input=document.getElementById('url'),status=document.getElementById('status');
+function valid(){try{const u=new URL(input.value.trim());return (u.hostname==='tiktok.com'||u.hostname.endsWith('.tiktok.com'))&&u.protocol==='https:'}catch{return false}}
+document.getElementById('open').onclick=()=>{if(!valid()){status.textContent='أدخل رابط TikTok صحيحاً يبدأ بـ https://';return}window.open(input.value.trim(),'_blank','noopener,noreferrer');status.textContent='تم فتح رابط TikTok في نافذة جديدة.'};
+document.getElementById('copy').onclick=async()=>{if(!input.value.trim()){status.textContent='ألصق الرابط أولاً.';return}try{await navigator.clipboard.writeText(input.value.trim());status.textContent='تم نسخ الرابط.'}catch{input.select();status.textContent='حدد الرابط وانسخه يدوياً.'}};
+</script>
+</body>
+</html>
